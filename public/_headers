@@ -9,3 +9,6 @@
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/sprites2/*
+  Cache-Control: public, max-age=2592000
