@@ -12,3 +12,6 @@
 
 /assets/sprites2/*
   Cache-Control: public, max-age=2592000
+
+/assets/map/*
+  Cache-Control: public, max-age=2592000
