@@ -201,11 +201,6 @@ ol, ul { padding: 0; list-style: none; }
   background: linear-gradient(to bottom, rgba(15,11,13,.2), rgba(15,11,13,.65));
   backdrop-filter: blur(4px);
 }
-.hero-stats > div { padding: 22px var(--gutter) 26px; display: grid; gap: 4px; border-left: 1px solid rgba(255,220,160,.1); }
-.hero-stats > div:first-child { border-left: 0; }
-.hero-stats dt { font: 500 11px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
-.hero-stats dd { font: 700 clamp(26px, 3vw, 36px)/1.1 var(--serif); color: var(--gold-2); }
-.hero-stats span { font-size: 15px; color: var(--muted); }
 
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--edge); justify-self: start; }
 .seg button {
@@ -302,10 +297,6 @@ ol, ul { padding: 0; list-style: none; }
     var(--panel);
   border: 1px solid var(--edge);
 }
-.bp-rule-k { font: 500 11px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
-.bp-name { margin-top: 10px; font: 800 clamp(26px, 3vw, 36px)/1.1 var(--serif); color: var(--text); }
-.bp-rule { margin-top: 6px; font: 700 18px/1.2 var(--serif); color: var(--c); letter-spacing: .04em; }
-.bp-text { margin-top: 10px; max-width: 62ch; color: var(--muted); font-size: 17px; }
 .creatures { margin-top: 26px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .creature {
   display: grid; justify-items: center; align-content: end; gap: 6px; padding: 12px 6px; border-radius: 12px;
@@ -318,21 +309,6 @@ ol, ul { padding: 0; list-style: none; }
 .tier { display: flex; gap: 4px; }
 .tier i { width: 7px; height: 7px; transform: rotate(45deg); background: rgba(255,220,160,.18); }
 .tier i.on { background: var(--gold-2); }
-.bp-gods { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,220,160,.1); }
-.gods { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.god { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
-.god .gpad { width: 120px; height: 130px; display: grid; place-items: end center; }
-.god img { image-rendering: pixelated; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
-.god b { display: block; font: 700 15px/1.15 var(--serif); color: var(--text); }
-.god small { font-size: 13px; color: var(--faint); }
-.clans { margin-top: 44px; }
-.clan-list { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-.clan-list li {
-  padding: 9px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--edge);
-  font-size: 15px; color: var(--muted); cursor: default; transition: border-color .2s, color .2s;
-}
-.clan-list li b { color: var(--text); margin-right: 6px; }
-.clan-list li:hover { border-color: var(--edge-hi); color: var(--text); }
 
 /* =========================================================
    ROZGRYWKA
@@ -415,31 +391,53 @@ ol, ul { padding: 0; list-style: none; }
 }
 .journey h3 { margin-top: 8px; font: 800 clamp(24px, 2.6vw, 32px)/1.15 var(--serif); }
 .journey-copy > p:not(.mode-tag) { margin-top: 12px; color: var(--muted); font-size: 17px; max-width: 56ch; }
-.journey-facts { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-.journey-facts li { padding: 8px 12px; border-radius: 8px; background: var(--night-2); border: 1px solid var(--edge); font-size: 15px; color: var(--muted); }
-.journey-facts b { color: var(--gold-2); font-family: var(--serif); }
-.journey-map { position: relative; width: 100%; max-width: 440px; justify-self: center; }
-.journey-map svg { width: 100%; height: auto; }
-.jm-road { fill: none; stroke: #8b7357; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; }
-.jm-node circle { fill: var(--night-2); stroke: var(--gold-3); stroke-width: 2.5; }
-.jm-boss circle { fill: var(--ember); stroke: var(--gold-2); stroke-width: 3; filter: drop-shadow(0 0 8px rgba(226,85,58,.8)); }
-.jm-god { position: absolute; right: -1%; bottom: 52%; width: 24%; height: auto; image-rendering: pixelated; filter: drop-shadow(0 6px 6px rgba(0,0,0,.6)); }
 .modes { margin-top: 16px; }
 
-/* =========================================================
-   FINAŁ – panteon
-   ========================================================= */
-.pantheon {
-  position: relative; margin: 30px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter);
-  display: flex; justify-content: center; align-items: flex-end; gap: clamp(0px, 1vw, 14px); overflow: hidden;
-  height: clamp(160px, 18vw, 240px);
-  background: linear-gradient(to bottom, transparent 80%, #1c1210 80%);
-}
-.pantheon img { image-rendering: pixelated; flex: none; margin-bottom: clamp(26px, 3vw, 44px); filter: brightness(.62) saturate(.85) drop-shadow(0 4px 4px rgba(0,0,0,.6)); }
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
+
+/* ---------- statystyki (pasek pod hero) ---------- */
+.hero-stats > div { padding: 22px var(--gutter) 24px; display: flex; align-items: baseline; gap: 12px; border-left: 1px solid rgba(255,220,160,.1); }
+.hero-stats > div:first-child { border-left: 0; }
+.hero-stats dd { font: 800 clamp(28px, 3.2vw, 40px)/1 var(--serif); color: var(--gold-2); }
+.hero-stats dt { font: 700 clamp(15px, 1.5vw, 18px)/1.2 var(--serif); letter-spacing: .06em; text-transform: uppercase; color: #e9dcc6; }
+.finale { padding-bottom: clamp(90px, 12vw, 160px); }
+
+/* ---------- wierzenia: nagłówek panelu i bogowie ---------- */
+.bp-name { font: 800 clamp(26px, 3vw, 36px)/1.1 var(--serif); color: var(--text); }
+.bp-text { margin-top: 8px; max-width: 62ch; color: var(--muted); font-size: 17px; }
+.bp-rule { color: var(--c); font-family: var(--serif); letter-spacing: .03em; margin-right: 4px; }
+.gods { margin-top: 18px; padding-top: 22px; border-top: 1px solid rgba(255,220,160,.1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.god { display: grid; justify-items: center; align-content: start; text-align: center; gap: 2px; min-width: 0; }
+.god b { font: 700 15px/1.15 var(--serif); color: var(--text); }
+.god small { font-size: 13px; color: var(--faint); }
+.god .gpad { margin-top: 8px; width: 100%; height: 150px; display: grid; place-items: end center; }
+.god img { image-rendering: pixelated; max-width: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+
+/* ---------- Droga Wędrowca: interaktywny szlak ---------- */
+.journey { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.jm-card { margin-top: 22px; padding: 16px 18px; border-radius: 12px; background: var(--night-2); border: 1px solid var(--edge); min-height: 118px; }
+.jm-act { font: 500 11px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; color: var(--ember); }
+.jm-card h4 { margin: 8px 0 0; font: 700 20px/1.2 var(--serif); color: var(--gold-1); }
+.jm-card p:last-child { margin-top: 6px; color: var(--muted); font-size: 16px; }
+.journey-map { position: relative; width: 100%; transition: opacity .45s; }
+.journey-map.fade { opacity: 0; }
+.journey-map svg { width: 100%; height: auto; overflow: visible; }
+.jm-road { fill: none; stroke: #8b7357; stroke-width: 2.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+.jm-node { cursor: pointer; outline: none; }
+.jm-node circle { fill: var(--night-2); stroke: #8b7357; stroke-width: 2; transition: stroke .3s, fill .3s; }
+.jm-node .jm-ico { fill: #b9aa96; transition: fill .3s; }
+.jm-node.done circle { stroke: var(--gold-3); }
+.jm-node.done .jm-ico { fill: var(--gold-2); }
+.jm-node:hover circle, .jm-node:focus-visible circle { stroke: var(--gold-1); }
+.jm-node.cur circle { fill: #3a2418; stroke: var(--gold-2); stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(255,210,74,.7)); }
+.jm-capital circle { fill: #4a1c15; stroke: var(--ember); stroke-width: 2.5; }
+.jm-capital .jm-ico { fill: var(--gold-2); }
+.jm-walker, .jm-god { position: absolute; left: 0; top: 0; pointer-events: none; image-rendering: pixelated; filter: drop-shadow(0 4px 4px rgba(0,0,0,.6)); }
+.jm-walker { z-index: 2; }
+.jm-god { z-index: 1; opacity: .95; }
 @media (max-width: 1080px) {
   .nav-links { display: none; }
   .beliefs { grid-template-columns: 1fr; }
@@ -448,12 +446,13 @@ ol, ul { padding: 0; list-style: none; }
   .modes { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .chapters { grid-template-columns: repeat(4, 1fr); }
-  .gods { grid-template-columns: repeat(2, 1fr); }
+  .journey-map { max-width: 560px; justify-self: center; }
 }
 @media (max-width: 760px) {
   body { font-size: 17px; }
   .brand-tag { display: none; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .gods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tagline { flex-direction: column; letter-spacing: .2em; gap: 6px; }
   .tagline i { display: none; }
   .logo-title { font-size: clamp(50px, 17vw, 80px); line-height: .92; }
@@ -476,10 +475,10 @@ ol, ul { padding: 0; list-style: none; }
   .btn-sm { padding: 9px 12px; }
   .hero-cta .btn { width: 100%; justify-content: center; }
   .seg button { padding: 9px 11px; font-size: 14px; }
-  .gods { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lt-word, .tagline, .hero-lead, .hero-cta { animation: none !important; }
   .rv { opacity: 1; transform: none; }
 }
+.hero-stats dd.dd-word { font-size: clamp(18px, 2vw, 26px); text-transform: uppercase; letter-spacing: .04em; }
