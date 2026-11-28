@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiegeCraft — auto-battler, wojna na liniach, rozbudowa osady</title>
+<!-- NA RAZIE NIE INDEKSUJEMY. Gdy strona ma trafić do Google: usuń ten tag oraz nagłówek X-Robots-Tag w .htaccess / vercel.json. -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="description" content="SiegeCraft – zbierz armię, rozstaw ją na trzech liniach i patrz, jak sama rusza na wroga. Ty rozbudowujesz osadę, mury i bohatera. Wkrótce na PC.">
+<meta name="theme-color" content="#0f0b0d">
+<meta property="og:title" content="SiegeCraft">
+<meta property="og:description" content="Auto-battler · wojna na liniach · rozbudowa osady. Wkrótce na PC.">
+<meta property="og:image" content="https://siegecraft.pl/assets/img/poster.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pixelify-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#pole-bitwy">Przejdź do treści</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="SiegeCraft – na górę">
+    <img src="assets/img/icon.svg" alt="" width="34" height="34">
+    <span class="brand-name">SiegeCraft</span>
+    <span class="brand-tag">w produkcji</span>
+  </a>
+  <nav class="nav-links" aria-label="Sekcje">
+    <a href="#pole-bitwy"><b>01</b> Pole bitwy</a>
+    <a href="#petla"><b>02</b> Jak się gra</a>
+    <a href="#osada"><b>03</b> Osada</a>
+    <a href="#screeny"><b>04</b> Screeny</a>
+    <a href="#tryby"><b>05</b> Tryby</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#pole-bitwy">Zobacz grę</a>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-loop-poster.jpg">
+      <source src="assets/video/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <p class="kicker kicker-light"><span class="dot"></span>Strategia PC · 1–4 graczy · wkrótce</p>
+    <h1 class="logo-title">
+      <span class="sr-only">SiegeCraft</span>
+      <span aria-hidden="true" class="lt-word">Siege</span><span aria-hidden="true" class="lt-word lt-2">Craft</span>
+    </h1>
+    <p class="tagline"><span>Auto-battler</span><i></i><span>wojna na liniach</span><i></i><span>rozbudowa osady</span></p>
+    <p class="hero-lead">Zbierz armię, rozstaw ją na trzech liniach i&nbsp;patrz, jak sama rusza na wroga. Ty pilnujesz złota, murów i&nbsp;bohatera&nbsp;— aż padnie ostatni zamek.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#pole-bitwy">Zobacz, jak to działa
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#screeny">Screeny</a>
+    </div>
+  </div>
+
+  <dl class="hero-stats">
+    <button class="vid-toggle" id="heroPause" type="button" aria-label="Zatrzymaj tło wideo">
+      <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    </button>
+    <div><dt>Linie walki</dt><dd>3</dd><span>Lewo · Środek · Prawo</span></div>
+    <div><dt>Gracze</dt><dd>1–4</dd><span>z botami lub w sieci LAN</span></div>
+    <div><dt>Rzadkość jednostek</dt><dd>5 tierów</dd><span>3 takie same = ★ wyżej</span></div>
+    <div><dt>Bohater</dt><dd>10 poz.</dd><span>klasa, podklasa, Apoteoza</span></div>
+  </dl>
+</section>
+
+<!-- ============ POLE BITWY (interaktywna mapa) ============ -->
+<section class="sec sec-battle" id="pole-bitwy">
+  <div class="wrap battle-grid">
+    <div class="battle-copy">
+      <p class="kicker"><span class="dot"></span>01 · Pole bitwy</p>
+      <h2 class="h2">Trzy linie. <em>Jeden</em> zamek do zdobycia.</h2>
+      <p class="lead">Twój zamek stoi na dole, wrogi na górze. Co falę każda linia wypuszcza oddział, a&nbsp;wojska walczą same. Front przesuwa się tam, gdzie armia jest silniejsza&nbsp;— i&nbsp;tam też przechodzą kopalnie.</p>
+
+      <div class="hero-pick" role="group" aria-labelledby="heroPickLabel">
+        <p class="mini-label" id="heroPickLabel">Gdzie dziś walczy Twój bohater?</p>
+        <div class="seg" id="heroLane">
+          <button data-lane="0">Lewo</button>
+          <button data-lane="1" class="on">Środek</button>
+          <button data-lane="2">Prawo</button>
+          <button data-lane="-1">Zamek</button>
+        </div>
+        <p class="hint" id="heroHint">Bohater wychodzi z falą na środek i&nbsp;wzmacnia tę linię.</p>
+      </div>
+
+      <div class="info-card" id="pinInfo" aria-live="polite">
+        <div class="info-img"><img id="pinImg" src="assets/img/bitwa-pod-zamkiem.jpg" alt="" loading="lazy"></div>
+        <div class="info-body">
+          <p class="info-num" id="pinNum">Kliknij punkt na mapie</p>
+          <h3 id="pinTitle">Twój zamek</h3>
+          <p id="pinText">Serce osady. Ulepszasz go za drewno – wyższy poziom to lepsze jednostki w sklepie, więcej robotników i budynków. Gdy padnie, przegrywasz.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="battle-map">
+      <div class="parchment" id="mapBox">
+        <canvas id="battle" aria-label="Animowana mapa bitwy: wojska dwóch graczy ścierają się na trzech liniach"></canvas>
+        <div class="map-hud">
+          <div class="hud-side hud-red"><span>Wróg</span><i><b id="hpRed"></b></i></div>
+          <div class="hud-wave"><span id="waveNo">Fala 1</span><small id="waveIn">następna za 6 s</small></div>
+          <div class="hud-side hud-blue"><span>Ty</span><i><b id="hpBlue"></b></i></div>
+        </div>
+        <div class="pins" id="pins"></div>
+        <div class="map-banner" id="mapBanner" hidden></div>
+      </div>
+      <p class="map-note">Symulacja przyspieszona · kliknij numer, by poznać miejsce</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PĘTLA MECZU ============ -->
+<section class="sec sec-loop" id="petla">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="dot"></span>02 · Jak się gra</p>
+      <h2 class="h2">Sześć decyzji. <em>Jedna</em> bitwa.</h2>
+      <p class="lead">Nie sterujesz żołnierzami – dowodzisz. Każda minuta meczu to ten sam rytm, tylko stawka rośnie.</p>
+    </div>
+
+    <div class="loop" id="loop">
+      <ol class="loop-steps" role="tablist" aria-label="Etapy meczu">
+        <li><button role="tab" data-i="0" aria-selected="true"><span class="ls-n">01</span><span class="ls-t">Zbieraj surowce</span><span class="ls-d">Robotnicy kopią złoto i&nbsp;rąbią drewno. Nie ma dochodu „z&nbsp;powietrza” – co przyniosą, to masz.</span><span class="ls-bar"></span></button></li>
+        <li><button role="tab" data-i="1"><span class="ls-n">02</span><span class="ls-t">Kupuj w&nbsp;sklepie</span><span class="ls-d">Co chwilę sklep losuje jednostki pięciu poziomów rzadkości. Wyższy zamek – lepsze szanse na drogie.</span><span class="ls-bar"></span></button></li>
+        <li><button role="tab" data-i="2"><span class="ls-n">03</span><span class="ls-t">Rozstaw na liniach</span><span class="ls-d">Jednostka na linii to spawner: co falę wystawia oddział. Różne jednostki obok siebie budzą synergie.</span><span class="ls-bar"></span></button></li>
+        <li><button role="tab" data-i="3"><span class="ls-n">04</span><span class="ls-t">Buduj i&nbsp;broń murów</span><span class="ls-d">Każda linia ma mur z&nbsp;bramą. Robotnicy go łatają, a&nbsp;gdy jest cały – strzelają z&nbsp;blanków.</span><span class="ls-bar"></span></button></li>
+        <li><button role="tab" data-i="4"><span class="ls-n">05</span><span class="ls-t">Prowadź bohatera</span><span class="ls-d">Jedyna postać, która przeżywa fale. Rośnie do 10. poziomu: klasa, podklasa, Rozkaz i&nbsp;Apoteoza.</span><span class="ls-bar"></span></button></li>
+        <li><button role="tab" data-i="5"><span class="ls-n">06</span><span class="ls-t">Zburz zamek wroga</span><span class="ls-d">Przepchnij front, przełam mur i&nbsp;oblegaj twierdzę. Wygrywa ostatni stojący zamek.</span><span class="ls-bar"></span></button></li>
+      </ol>
+      <figure class="loop-view" aria-live="polite">
+        <div class="lv-frame">
+          <img class="lv-img on" src="assets/img/kopalnie.jpg" alt="Kopalnia złota i drewno przy linii">
+          <img class="lv-img" alt="">
+        </div>
+        <figcaption><span class="lv-count" id="lvCount">01 / 06</span><span id="lvCap">Kopalnie przy linii należą do tego, kto przepchnie za nie front.</span>
+          <span class="lv-nav">
+            <button id="lvPrev" aria-label="Poprzedni etap"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button id="lvNext" aria-label="Następny etap"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKLEP: 3 w 1 ============ -->
+<section class="sec sec-shop">
+  <div class="wrap shop-grid">
+    <div class="shop-copy">
+      <p class="kicker"><span class="dot"></span>Sklep i łączenie</p>
+      <h2 class="h2">Trzy takie same? <em>Połącz</em> je w&nbsp;jedną.</h2>
+      <p class="lead">Trzy identyczne jednostki stapiają się w&nbsp;jedną – o&nbsp;gwiazdkę silniejszą. Trzy dwugwiazdkowe dają legendę ★★★. Spróbuj: masz 12 złota.</p>
+      <ul class="ticks">
+        <li>Pula kopii każdej jednostki jest wspólna dla wszystkich graczy – wykupisz, to wróg nie dostanie.</li>
+        <li>Cena rośnie z&nbsp;popytem. Sprzedaż oddaje kopie na rynek.</li>
+        <li>Jednostki zbierają doświadczenie i&nbsp;wybierają ścieżkę rozwoju.</li>
+      </ul>
+    </div>
+
+    <div class="shop-demo" id="shop">
+      <div class="sd-top">
+        <span class="sd-gold"><i class="coin"></i><b id="gold">12</b> zł</span>
+        <span class="sd-msg" id="shopMsg">Kup trzeciego Giermka</span>
+        <button class="sd-roll" id="reroll">Losuj · 2 zł</button>
+      </div>
+      <div class="sd-shop" id="shopCards"></div>
+      <p class="mini-label">Ławka</p>
+      <div class="sd-bench" id="bench"></div>
+      <button class="sd-reset" id="shopReset">Od nowa</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OSADA ============ -->
+<section class="sec sec-town" id="osada">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="dot"></span>03 · Rozbudowa osady</p>
+      <h2 class="h2">Twój zamek. <em>Twoje</em> zasady.</h2>
+      <p class="lead">Na działkach wokół zamku stawiasz budynki za drewno. Każdy można ulepszyć na jeden z&nbsp;dwóch sposobów – i&nbsp;każdy zmienia to, jak grasz.</p>
+    </div>
+
+    <div class="town">
+      <div class="town-strip" id="town">
+        <!-- budynki wstawia app.js -->
+      </div>
+      <div class="town-tip" id="townTip" aria-live="polite">
+        <h3 id="ttName">Kuźnia</h3>
+        <p id="ttText">+25% obrażeń jednostek na linii działki.</p>
+        <p class="tt-up" id="ttUp">Ulepszenie: trafienia krytyczne albo przebicie pancerza.</p>
+      </div>
+    </div>
+
+    <div class="trio">
+      <article class="tcard">
+        <img src="assets/sprites/b_worker.png" alt="" class="px" width="60" height="75">
+        <h3>Robotnicy</h3>
+        <p>Rozdzielasz ich między linie i&nbsp;bazę, ustawiasz priorytet: złoto, drewno albo po równo. Resztą zajmą się sami.</p>
+      </article>
+      <article class="tcard">
+        <img src="assets/sprites/b_tower.png" alt="" class="px" width="50" height="75">
+        <h3>Mury z&nbsp;bramą</h3>
+        <p>Wróg musi je zburzyć, Twoi przechodzą. Ustaw próg naprawy: poniżej – robotnicy łatają, powyżej – strzelają.</p>
+      </article>
+      <article class="tcard">
+        <img src="assets/sprites/b_cannon.png" alt="" class="px" width="96" height="52">
+        <h3>Machiny</h3>
+        <p>Mocniejsze strzały, grubsze mury albo katapulta, która strzela sama, póki mur stoi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SCREENY ============ -->
+<section class="sec sec-shots" id="screeny">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="dot"></span>04 · Screeny</p>
+      <h2 class="h2">Ręcznie rysowany <em>pixel art</em>.</h2>
+      <p class="lead">Kadry z&nbsp;wersji w&nbsp;produkcji – grafika i&nbsp;interfejs mogą się jeszcze zmienić.</p>
+    </div>
+    <div class="shots" id="shots">
+      <button class="shot s-a" data-i="0"><img src="assets/img/osada.jpg" alt="Zamek z murami i katapultą, na dole linie i sklep" loading="lazy" width="1600" height="900"><span>Osada, linie i&nbsp;sklep</span></button>
+      <button class="shot s-b" data-i="1"><img src="assets/img/bitwa-pod-zamkiem.jpg" alt="Jednostki walczą pod zamkiem" loading="lazy" width="1560" height="878"><span>Bitwa pod zamkiem</span></button>
+      <button class="shot s-c" data-i="2"><img src="assets/img/kopalnie.jpg" alt="Kopalnia złota i drewno przy linii" loading="lazy" width="1560" height="878"><span>Kopalnie przy linii</span></button>
+      <button class="shot s-d" data-i="3"><img src="assets/img/mury.jpg" alt="Mur na linii środkowej i okno jego ulepszeń" loading="lazy" width="1560" height="878"><span>Ulepszenia muru</span></button>
+      <button class="shot s-e" data-i="4"><img src="assets/img/obrona-muru.jpg" alt="Robotnicy bronią muru z blanków" loading="lazy" width="1560" height="878"><span>Obrona muru</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRYBY ============ -->
+<section class="sec sec-modes" id="tryby">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="dot"></span>05 · Tryby gry</p>
+      <h2 class="h2">Sam, w&nbsp;parze albo <em>każdy na każdego</em>.</h2>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <svg class="mode-map" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 18 C 20 40, 20 80, 60 102 M60 18 V102 M60 18 C 100 40, 100 80, 60 102" class="mm-lane"/>
+          <rect x="50" y="8" width="20" height="16" rx="2" class="mm-red"/><rect x="50" y="96" width="20" height="16" rx="2" class="mm-blue"/>
+        </svg>
+        <p class="mode-tag">1 vs 1</p>
+        <h3>Pojedynek</h3>
+        <p>Dwie bazy, trzy linie. Czysty test strategii przeciwko botowi albo znajomemu.</p>
+      </article>
+      <article class="mode">
+        <svg class="mode-map" viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="60" rx="44" ry="44" class="mm-lane"/><path d="M60 16V104M16 60H104" class="mm-lane"/>
+          <rect x="51" y="7" width="18" height="15" rx="2" class="mm-red"/><rect x="51" y="98" width="18" height="15" rx="2" class="mm-blue"/>
+          <rect x="7" y="52" width="18" height="15" rx="2" class="mm-green"/><rect x="95" y="52" width="18" height="15" rx="2" class="mm-yellow"/>
+          <circle cx="60" cy="60" r="5" class="mm-center"/>
+        </svg>
+        <p class="mode-tag">4 graczy</p>
+        <h3>Każdy na każdego</h3>
+        <p>Duża mapa: boczne linie prowadzą do sąsiadów, środkowa przez centrum. Wygrywa ostatni zamek.</p>
+      </article>
+      <article class="mode">
+        <svg class="mode-map" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M20 24 L60 60 L100 24 M20 96 L60 60 L100 96" class="mm-lane"/><path d="M20 24 V96 M100 24 V96" class="mm-lane mm-dash"/>
+          <rect x="11" y="15" width="18" height="15" rx="2" class="mm-blue"/><rect x="11" y="90" width="18" height="15" rx="2" class="mm-blue"/>
+          <rect x="91" y="15" width="18" height="15" rx="2" class="mm-red"/><rect x="91" y="90" width="18" height="15" rx="2" class="mm-red"/>
+          <path d="M60 50 l8 10 -8 10 -8 -10z" class="mm-center"/>
+        </svg>
+        <p class="mode-tag">2 vs 2</p>
+        <h3>Drużyny</h3>
+        <p>Wspólna Cytadela, Rody z&nbsp;premiami dla sojusznika, dostawy surowców i&nbsp;sztandar w&nbsp;centrum.</p>
+      </article>
+      <article class="mode">
+        <svg class="mode-map" viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="14" y="30" width="38" height="28" rx="3" class="mm-screen"/><rect x="68" y="30" width="38" height="28" rx="3" class="mm-screen"/>
+          <rect x="41" y="74" width="38" height="28" rx="3" class="mm-screen"/>
+          <path d="M33 58v8h54v-8M60 66v8" class="mm-lane"/>
+        </svg>
+        <p class="mode-tag">LAN</p>
+        <h3>Ze znajomymi</h3>
+        <p>Zahostuj grę albo dołącz po adresie IP. Wolne miejsca zajmą boty.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAŁ ============ -->
+<section class="finale">
+  <div class="finale-sky" aria-hidden="true"></div>
+  <div class="finale-inner">
+    <p class="kicker kicker-light"><span class="dot"></span>Gra w produkcji</p>
+    <h2 class="logo-title logo-sm"><span class="lt-word">Siege</span><span class="lt-word lt-2">Craft</span></h2>
+    <p class="soon">Wkrótce</p>
+  </div>
+  <div class="finale-ground" aria-hidden="true">
+    <img src="assets/sprites/castle_b3.png" alt="" class="px fg-castle fg-l">
+    <img src="assets/sprites/squire.png" alt="" class="px fg-u u1"><img src="assets/sprites/crossbow.png" alt="" class="px fg-u u2"><img src="assets/sprites/paladin.png" alt="" class="px fg-u u3">
+    <img src="assets/sprites/gladiator.png" alt="" class="px fg-u u4 flip"><img src="assets/sprites/musketeer.png" alt="" class="px fg-u u5 flip">
+    <img src="assets/sprites/castle_red.png" alt="" class="px fg-castle fg-r">
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="foot-brand"><img src="assets/img/icon.svg" alt="" width="22" height="22"> SiegeCraft</span>
+    <span>© 2026 · Wszystkie grafiki pochodzą z&nbsp;gry w&nbsp;produkcji</span>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Powiększony screen">
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+  <button class="lb-btn lb-close" data-lb="close" aria-label="Zamknij">×</button>
+  <button class="lb-btn lb-prev" data-lb="prev" aria-label="Poprzedni"><svg viewBox="0 0 24 24" width="22" height="22"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-btn lb-next" data-lb="next" aria-label="Następny"><svg viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</dialog>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

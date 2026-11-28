@@ -1,0 +1,5 @@
+# Strona w przygotowaniu – na razie nie indeksujemy.
+# Uwaga: noindex w <meta> i nagłówku X-Robots-Tag działa tylko, gdy robot może pobrać stronę,
+# dlatego tu NIE blokujemy dostępu (Disallow) – inaczej Google mógłby pokazać sam adres bez treści.
+User-agent: *
+Allow: /
